@@ -1,0 +1,6 @@
+{
+  "appId": "com.harunkaplan24.blockbraker",
+  "appName": "Block Braker",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
