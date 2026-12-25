@@ -1,9 +1,18 @@
 {
-  "name":"Block Breaker",
-  "short_name":"Block Breaker",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#0f172a",
-  "theme_color":"#0f172a",
-  "icons":[{"src":"assets/monkey-banana-icon.svg?v=4","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "Block Breaker",
+  "short_name": "Block Breaker",
+  "description": "Maymunlu renkli blok kırma oyunu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "assets/monkey-banana-icon.svg?v=5",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
