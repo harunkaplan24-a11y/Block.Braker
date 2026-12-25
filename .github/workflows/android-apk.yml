@@ -27,6 +27,16 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android
+          npm install --save-dev @capacitor/assets sharp
+          node <<'NODE'
+          const sharp = require('sharp');
+          (async () => {
+            await sharp('assets/monkey-banana-icon.svg').resize(1024, 1024).png().toFile('assets/icon-only.png');
+            await sharp('assets/monkey-banana-icon.svg').resize(1024, 1024).png().toFile('assets/icon-foreground.png');
+            await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#0f172a' } }).png().toFile('assets/icon-background.png');
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Setup Java
