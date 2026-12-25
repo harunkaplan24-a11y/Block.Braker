@@ -1,4 +1,10 @@
-# 10x10 Blok Patlatma Oyunu
+# Block Breaker — Maymunlu Blok Oyunu
+
+[![Oyunu Aç](https://img.shields.io/badge/🎮-Oyunu%20Oyna-16a34a?style=for-the-badge)](https://harunkaplan24-a11y.github.io/Block.Braker/)
+[![ZIP İndir](https://img.shields.io/badge/⬇-ZIP%20İndir-2563eb?style=for-the-badge)](https://github.com/harunkaplan24-a11y/Block.Braker/archive/refs/heads/main.zip)
+[![HTML İndir](https://img.shields.io/badge/⬇-HTML%20Dosyasını%20İndir-7c3aed?style=for-the-badge)](https://raw.githubusercontent.com/harunkaplan24-a11y/Block.Braker/main/index.html)
+
+**İndirme:** Yukarıdaki mavi ZIP düğmesine basarak oyunu bilgisayarına indirebilirsin. Oyunu açtıktan sonra üst menüdeki **⬇ İndir** düğmesiyle tek HTML dosyasını da kaydedebilirsin.
 
 Sürükle-bırak mekanizmasına sahip, Web Audio API ses efektli ve Canvas tabanlı kıvılcım (partikül) patlama animasyonlu 10x10 Blok Bulmaca Oyunu.
 
@@ -8,8 +14,8 @@ Sürükle-bırak mekanizmasına sahip, Web Audio API ses efektli ve Canvas taban
 - **Ses Efektleri:** Web Audio API kullanılarak üretilen dinamik blok koyma ve lazer/gürültü patlama sesleri (Harici MP3/WAV gerektirmez).
 - **Kıvılcım & Partikül Efektleri:** HTML5 Canvas üzerinde patlayan blok rengine özel kıvılcım animasyonu.
 - **Sürükle & Bırak (Drag & Drop):** Hem masaüstü fare hem de mobil dokunmatik ekran tam desteği.
-- **Rastgele Blok Üretimi:** Her turda 3 farklı blok şekli sunulur.
-- **Skor ve Combo Sistemi:** Aynı anda birden fazla satır/sütun temizlendiğinde çarpan bonusu ve yükselen tonlu patlama sesleri.
+- **Çeşitli Blok Şekilleri:** Döndürülmüş ve aynalanmış farklı şekiller; Kolay ve Orta modlarda 2. seviyeden itibaren artan çeşitlilik ve zorluk.
+- **Seviye Kutlaması:** Yeni seviyede “VAAAY!” yazısı, havai fişek/yıldız patlamaları ve maymunun sevinç animasyonu.\n- **Skor ve Combo Sistemi:** Aynı anda birden fazla satır/sütun temizlendiğinde çarpan bonusu ve yükselen tonlu patlama sesleri.\n- **Büyütülmüş Maymun Alanı:** Maymunun hareket/animasyon çerçevesi masaüstü ve mobil ekranlarda genişletildi.\n- **Oyundan İndirme:** Oyun ekranındaki “⬇ İndir” düğmesi tek dosyalık HTML sürümünü indirir.
 
 ## 📁 Proje Yapısı
 
