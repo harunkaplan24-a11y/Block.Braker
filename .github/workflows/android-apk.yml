@@ -37,12 +37,13 @@ jobs:
           node <<'NODE'
           const sharp = require('sharp');
           (async () => {
-            await sharp('assets/monkey-banana-icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png');
-            await sharp('assets/monkey-banana-icon.svg').resize(1024,1024).png().toFile('assets/icon-foreground.png');
+            await sharp('assets/launcher-reference.png').resize(1024,1024).png().toFile('assets/icon-only.png');
+            await sharp('assets/launcher-reference.png').resize(1024,1024).png().toFile('assets/icon-foreground.png');
             await sharp({create:{width:1024,height:1024,channels:4,background:'#0f172a'}}).png().toFile('assets/icon-background.png');
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
           npx capacitor-assets generate --android
+          node scripts/android-launcher.cjs
           npx cap sync android
       - name: Build APK (retry transient dependency-download failures)
         working-directory: android
@@ -60,6 +61,10 @@ jobs:
           unzip -t "$apk"
           unzip -p "$apk" assets/public/index.html | cmp - index.html
           unzip -p "$apk" assets/public/assets/monkey-from-user-reference.webp | cmp - assets/monkey-from-user-reference.webp
+          unzip -p "$apk" assets/public/assets/launcher-reference.png | cmp - assets/launcher-reference.png
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          test -n "$aapt2"
+          node scripts/verify-launcher.cjs "$apk" "$aapt2"
           cp "$apk" Block-Braker.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
