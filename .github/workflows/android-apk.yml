@@ -45,6 +45,34 @@ jobs:
           npx capacitor-assets generate --android
           node scripts/android-launcher.cjs
           npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          p = next(Path('android/app/src/main/java').rglob('MainActivity.java'))
+          package = p.read_text().split(';',1)[0]
+          p.write_text(package + '''; 
+          import com.getcapacitor.BridgeActivity;
+          import android.os.Bundle;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          public class MainActivity extends BridgeActivity {
+              @Override public void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  immersive();
+              }
+              @Override public void onWindowFocusChanged(boolean focus) {
+                  super.onWindowFocusChanged(focus);
+                  if (focus) immersive();
+              }
+              private void immersive() {
+                  WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                  WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                  controller.hide(WindowInsetsCompat.Type.systemBars());
+              }
+          }
+          ''')
+          PY
       - name: Build APK (retry transient dependency-download failures)
         working-directory: android
         run: |
