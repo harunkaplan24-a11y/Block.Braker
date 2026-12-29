@@ -18,19 +18,65 @@
 body{margin:0;padding:0;background-color:#0f172a;color:#f8fafc;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100vh;overflow:hidden}
 header{width:100%;max-width:450px;padding:15px 20px 5px;display:flex;justify-content:space-between;align-items:flex-start}.score-container{display:flex;flex-direction:column}.score-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}.score-value{font-size:24px;font-weight:800;color:#38bdf8;margin-top:2px}.level-value{font-size:22px;font-weight:bold;color:#a855f7;margin-top:2px}.coin-value{font-size:22px;font-weight:bold;color:#f59e0b;margin-top:2px}.time-value{font-size:22px;font-weight:800;color:#10b981;margin-top:2px;letter-spacing:.5px}
 .top-controls{width:100%;max-width:450px;display:flex;justify-content:space-between;align-items:center;padding:10px 20px 0}.icon-btn{background:rgba(30,41,59,.8);border:1px solid #334155;color:#cbd5e1;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;gap:6px;transition:background .2s}.icon-btn:active{background:#334155}.combo-badge{font-size:13px;font-weight:bold;color:#f43f5e;height:20px;transition:opacity .3s;opacity:0;margin-top:5px}
-.orangutan-stage{position:relative;top:auto;left:auto;width:100%;height:66px;margin:0 auto;transform:none;display:flex;align-items:flex-end;justify-content:center;z-index:1;pointer-events:none;overflow:visible}.orangutan-svg{width:180px;height:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));overflow:visible;transform-origin:50% 90%}@media(max-width:420px){.orangutan-stage{height:90px}.orangutan-svg{width:174px;height:auto}}.arm-left-group{transform-box:view-box;transform-origin:80px 72px;transition:transform .12s ease-out}.arm-right-group{transform-box:view-box;transform-origin:107px 69px;transition:transform .12s ease-out}.arms-move{animation:monkeyReact .62s ease-in-out}.arms-throw{animation:monkeyThrow .72s ease-in-out}.arms-celebrate{animation:monkeyCelebrate .58s ease-in-out 3}@keyframes monkeyReact{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-3deg)}55%{transform:translateY(2px) rotate(3deg)}80%{transform:translateY(-3px) rotate(-2deg)}}@keyframes monkeyThrow{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-8deg) translateY(-7px)}65%{transform:rotate(7deg) translateY(2px)}}@keyframes monkeyCelebrate{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(5deg)}}@keyframes armMoveLeft{0%,100%{transform:rotate(0)}18%{transform:rotate(-105deg)}42%{transform:rotate(28deg)}68%{transform:rotate(-72deg)}86%{transform:rotate(12deg)}}@keyframes armMoveRight{0%,100%{transform:rotate(0)}18%{transform:rotate(115deg)}42%{transform:rotate(-30deg)}68%{transform:rotate(82deg)}86%{transform:rotate(-12deg)}}.arms-celebrate .arm-left-group{animation:armCelebrateLeft .58s ease-in-out 3}.arms-celebrate .arm-right-group{animation:armCelebrateRight .58s ease-in-out 3}@keyframes armCelebrateLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-145deg)}}@keyframes armCelebrateRight{0%,100%{transform:rotate(0)}50%{transform:rotate(145deg)}}.arms-throw .arm-right-group{animation:armThrowRight .72s cubic-bezier(.2,.8,.2,1)}@keyframes armThrowRight{0%{transform:rotate(0)}20%{transform:rotate(-125deg)}48%{transform:rotate(135deg)}72%{transform:rotate(-48deg)}100%{transform:rotate(0)}}
+.orangutan-stage{position:relative;width:100%;height:142px;margin:0 auto;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;overflow:hidden;flex:none}
+.orangutan-svg{display:block;width:190px;height:auto;max-width:none;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));overflow:visible}
+@media(max-width:420px){.orangutan-stage{height:138px}.orangutan-svg{width:183.67px}}
 .flying-banana{position:fixed;font-size:50px;pointer-events:none;z-index:1500;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(250,204,21,.65));transform-origin:center;will-change:transform,opacity;opacity:1}.game-board-wrapper{position:relative;width:100%;max-width:420px;padding:4px 10px 10px;margin-top:0}#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:4px;background-color:#1e293b;border-radius:12px;padding:8px;box-shadow:0 10px 25px -5px rgba(0,0,0,.5);aspect-ratio:1/1;width:100%;position:relative}.cell{background-color:#334155;border-radius:4px;transition:background-color .15s ease,transform .15s ease,opacity .15s ease;position:relative}.cell.filled{box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}.cell.preview{opacity:.5;transform:scale(.95)}
 .bottom-panel{width:100%;max-width:420px;background-color:#1e293b;border-top-left-radius:20px;border-top-right-radius:20px;padding:10px 10px 15px;box-shadow:0 -5px 20px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:10px}.pieces-area{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px}.hold-section{display:flex;flex-direction:column;align-items:center;padding-right:8px;border-right:2px dashed #334155}.hold-title{font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:bold;margin-bottom:4px}.pieces-container{flex:1;height:100px;display:flex;justify-content:space-around;align-items:center}.piece-holder{width:75px;height:75px;display:flex;justify-content:center;align-items:center;touch-action:none;background:rgba(15,23,42,.3);border-radius:10px;border:1px solid rgba(255,255,255,.05);position:relative}.piece-holder.hold-box{border:2px dashed #38bdf8;background:rgba(56,189,248,.05)}.piece-holder.disabled{opacity:.4;pointer-events:none}.piece-grid{display:grid;gap:2px}.piece-block{border-radius:3px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}.dragging{position:fixed;pointer-events:none;z-index:1000;opacity:.95;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));will-change:transform,left,top}.reroll-btn{background:#d97706;color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:8px;transition:transform .1s,opacity .2s;touch-action:manipulation}.reroll-btn:active{transform:scale(.95)}.reroll-btn:disabled{background:#475569;color:#94a3b8;cursor:not-allowed;opacity:.6}.action-buttons{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:nowrap}.action-buttons .reroll-btn{width:100%;max-width:320px;justify-content:center}.rotate-btn{background:#2563eb}.rotate-btn.selecting{background:#059669;box-shadow:0 0 0 2px rgba(52,211,153,.35)}.piece-holder.rotate-selectable{cursor:pointer;outline:2px solid #38bdf8;outline-offset:2px;animation:rotatePulse 1s ease-in-out infinite}.piece-holder.rotate-selectable::after{content:"↻";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(15,23,42,.48);color:#fff;font-size:30px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}@keyframes rotatePulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.12)}50%{box-shadow:0 0 0 4px rgba(56,189,248,.3)}}
 .color-1{background-color:#e11d48;color:#e11d48}.color-2{background-color:#2563eb;color:#2563eb}.color-3{background-color:#059669;color:#059669}.color-4{background-color:#d97706;color:#d97706}.color-5{background-color:#7c3aed;color:#7c3aed}.color-6{background-color:#db2777;color:#db2777}.color-7{background-color:#0891b2;color:#0891b2}.color-8{background-color:#9333ea;color:#9333ea}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s ease}.modal-overlay.active{opacity:1;pointer-events:auto}.modal-card{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:25px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.6);transform:scale(.8);transition:transform .3s cubic-bezier(.175,.885,.32,1.275)}.modal-overlay.active .modal-card{transform:scale(1)}.modal-title{font-size:24px;font-weight:800;color:#38bdf8;margin:0 0 15px;text-transform:uppercase;letter-spacing:1px}.menu-setting-row{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:12px 16px;border-radius:12px;margin-bottom:10px}.setting-label{font-size:15px;font-weight:600;color:#cbd5e1;display:flex;align-items:center;gap:8px}.toggle-btn{background:#334155;color:#94a3b8;border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer;transition:all .2s}.toggle-btn.on{background:#059669;color:#fff}.menu-action-btn{background:#dc2626;color:#fff;border:none;width:100%;padding:12px;font-size:15px;font-weight:bold;border-radius:12px;cursor:pointer;margin-top:10px;transition:transform .1s}.menu-action-btn:active{transform:scale(.96)}.close-btn{background:#38bdf8;color:#0f172a;border:none;width:100%;padding:12px;font-size:15px;font-weight:bold;border-radius:12px;cursor:pointer;margin-top:8px}.difficulty-btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:12px;transition:transform .1s,filter .2s;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}.difficulty-btn:active{transform:scale(.96)}.btn-easy{background:#059669}.btn-medium{background:#d97706}.btn-hard{background:#dc2626}.diff-subtext{font-size:11px;opacity:.85;font-weight:normal}
 .level-up-container{position:fixed;inset:0;pointer-events:none;z-index:3000;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}.shooting-star{position:absolute;width:4px;height:120px;background:linear-gradient(180deg,#facc15,#f59e0b,transparent);animation:shootStarBottomToTop 1.2s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 10px #facc15);opacity:0}@keyframes shootStarBottomToTop{0%{transform:translateY(500px) scaleY(.3);opacity:1}50%{opacity:1}100%{transform:translateY(-700px) scaleY(2.2);opacity:0}}
 .burst-star{position:fixed;z-index:3050;pointer-events:none;color:#fde68a;font-size:20px;line-height:1;text-shadow:0 0 8px #facc15,0 0 18px #f59e0b;will-change:transform,opacity}.burst-particle{position:fixed;z-index:3050;pointer-events:none;color:#fff;font-size:12px;line-height:1;text-shadow:0 0 7px #facc15;will-change:transform,opacity}.level-up-text{font-size:52px;font-weight:900;color:#facc15;text-shadow:0 0 20px #eab308,0 0 40px #ca8a04;animation:textPop 1.8s ease-out forwards;letter-spacing:2px;text-align:center}.level-subtext{display:none!important;font-size:22px;font-weight:bold;color:#38bdf8;margin-top:10px;text-shadow:0 0 15px rgba(56,189,248,.6);animation:textPop 1.8s ease-out forwards;letter-spacing:1px}@keyframes textPop{0%{transform:scale(0);opacity:0}20%{transform:scale(1.3);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.7);opacity:0}}.spark{position:fixed;border-radius:50%;pointer-events:none;z-index:2500;animation:fireworkSpark .9s cubic-bezier(.08,.72,.2,1) forwards;box-shadow:0 0 5px currentColor,0 0 10px currentColor;will-change:transform,opacity;contain:layout style paint}.spark::after{content:'';position:absolute;width:3px;height:3px;left:50%;top:50%;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 6px #fff,0 0 12px currentColor}@keyframes fireworkSpark{0%{transform:translate(0,0) scale(1.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}.exploding-cell{transform:scale(.8);opacity:.1;transition:transform .25s ease-out,opacity .25s ease-out}
+@media(max-height:790px){body{min-height:100vh;min-height:100dvh}.game-board-wrapper{max-width:min(420px,calc(100dvh - 352px))!important}.top-controls{padding-top:4px}header{padding-top:5px}.bottom-panel{padding:6px 10px 8px;gap:5px}.pieces-container{height:76px}.piece-holder{height:70px}.action-buttons .reroll-btn{padding:8px 10px}.combo-badge{margin-top:0}}
 </style>
 </head>
 <body>
 <header><div class="score-container"><span class="score-label">Skor</span><span id="score" class="score-value">0</span></div><div class="score-container" style="align-items:center"><span class="score-label">Zorluk</span><span id="difficulty-badge" class="level-value" style="font-size:15px;color:#059669">Kolay</span></div><div class="score-container" style="align-items:center"><span class="score-label">Coin</span><span id="coins" class="coin-value">🪙 0</span></div><div class="score-container" style="align-items:flex-end"><span class="score-label">En Yüksek</span><span id="best-score" class="score-value" style="color:#cbd5e1;font-size:20px">0</span></div></header>
 <div class="top-controls"><div class="score-container"><span class="score-label">Süre</span><span id="timer" class="time-value">⏱️ 00:00</span></div><div style="display:flex;gap:8px;align-items:center"><button id="menu-btn" class="icon-btn">⚙️ Menü</button></div></div><div id="combo" class="combo-badge">COMBO x2!</div>
-<div class="game-board-wrapper"><div class="orangutan-stage" id="orangutan-stage"><img id="orangutan-svg" class="orangutan-svg" src="assets/monkey-from-user-reference.webp" alt="Gönderilen görseldeki muz tutan maymun"></div><div id="grid"></div></div>
+<div class="game-board-wrapper"><div class="orangutan-stage" id="orangutan-stage"><svg id="orangutan-svg" class="orangutan-svg" viewBox="-65 -15 950 710" role="img" aria-label="Gönderdiğin görseldeki maymun" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- All visible character artwork is clipped directly from the user's reference. -->
+    <filter id="monkey-edge-clean" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <!-- Suppress the original turquoise screenshot backdrop at the outline. -->
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  9 -9 0 0 1.4"/>
+    </filter>
+    <image id="monkey-texture" href="assets/monkey-from-user-reference.webp" width="840" height="690" filter="url(#monkey-edge-clean)"/>
+    <clipPath id="monkey-body-clip">
+      <path d="M185 535 C118 528 84 483 85 427 C85 371 130 302 147 264 C159 236 137 209 112 214 C99 214 91 221 83 241 C75 265 52 269 37 251 C15 225 37 185 61 172 C97 151 139 155 170 187 C201 216 207 259 186 301 C166 342 132 391 126 427 C121 460 140 482 181 496 C192 427 235 386 295 358 C319 347 340 337 359 344 L415 369 Q454 388 495 413 L498 442 Q482 464 466 480 C501 480 518 515 507 538 Q497 555 478 563 Q451 564 431 562 Q391 564 370 553 Q352 566 322 571 C346 578 367 600 363 613 Q360 624 351 622 Q354 638 345 642 Q338 648 329 641 Q327 654 317 655 Q306 658 301 648 Q293 653 285 642 C275 616 253 613 239 602 Q223 588 240 575 C210 571 190 553 185 535 Z"/>
+    </clipPath>
+    <clipPath id="monkey-head-clip">
+      <path d="M338 155 C360 109 395 82 445 64 C472 56 502 54 516 28 Q528 42 521 56 C546 39 574 28 591 34 Q601 40 575 57 C601 55 607 61 611 69 Q596 79 589 82 C634 107 665 144 678 203 C698 194 719 208 724 235 C733 269 708 313 677 329 Q673 365 646 386 C615 408 566 421 516 418 C446 417 392 394 360 366 Q338 348 329 321 L319 327 L321 308 Q312 308 316 288 C284 286 262 265 253 231 C241 194 254 161 280 148 C297 140 318 143 338 155 Z"/>
+    </clipPath>
+    <clipPath id="monkey-front-arm-clip">
+      <path d="M338 389 C352 370 389 366 411 397 C427 448 436 479 464 520 Q490 555 512 573 C527 573 553 569 561 578 Q568 588 541 597 C537 609 543 621 555 634 Q570 645 566 655 Q561 664 547 655 Q550 671 536 666 Q527 675 511 669 Q499 669 489 658 C471 640 465 617 470 604 L458 612 L449 603 L442 605 L435 593 C406 573 374 546 358 513 C348 487 339 455 338 431 Q334 405 338 389 Z"/>
+    </clipPath>
+    <clipPath id="monkey-back-arm-clip">
+      <path d="M466 410 Q520 411 571 412 C609 413 652 399 690 385 C694 375 703 355 715 351 Q727 343 733 354 Q739 360 731 377 C744 359 758 350 776 350 Q796 349 791 362 Q784 369 767 377 Q792 373 801 380 Q812 390 794 396 L768 400 Q788 401 793 413 Q799 425 785 426 L757 420 Q741 441 718 439 L698 433 Q661 463 623 479 Q611 489 600 486 L585 484 Q527 470 474 447 Q463 434 466 410 Z"/>
+    </clipPath>
+    <mask id="body-no-arm" maskUnits="userSpaceOnUse" x="0" y="0" width="840" height="690">
+      <rect width="840" height="690" fill="white"/>
+      <path d="M338 389 C352 370 389 366 411 397 C427 448 436 479 464 520 Q490 555 512 573 L470 606 Q425 585 392 552 Q367 530 358 513 C348 487 339 455 338 431 Q334 405 338 389 Z" fill="black"/>
+    </mask>
+    <linearGradient id="monkey-fur" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#a76a40"/><stop offset="1" stop-color="#925b38"/></linearGradient>
+    <radialGradient id="monkey-belly"><stop stop-color="#e5ba92"/><stop offset="1" stop-color="#c58d61"/></radialGradient>
+  </defs>
+  <!-- Back arm below body and head, with its own shoulder pivot. -->
+  <g id="monkey-arm-right" class="monkey-arm" clip-path="url(#monkey-back-arm-clip)">
+    <use href="#monkey-texture"/>
+    <g id="monkey-hand-right" transform="translate(744 397)"/>
+  </g>
+  <!-- Paint only the small normally hidden torso portion under the moving front arm. -->
+  <g clip-path="url(#monkey-body-clip)">
+    <path d="M315 373 Q382 337 428 380 Q461 427 486 481 Q511 531 463 562 Q395 581 330 548 Z" fill="url(#monkey-fur)"/>
+    <path d="M424 419 C449 416 480 451 478 488 C475 519 448 548 418 550 C392 547 380 518 381 489 C382 455 401 424 424 419 Z" fill="url(#monkey-belly)"/>
+    <g mask="url(#body-no-arm)"><use href="#monkey-texture"/></g>
+  </g>
+  <g id="monkey-arm-left" class="monkey-arm" clip-path="url(#monkey-front-arm-clip)">
+    <use href="#monkey-texture"/>
+    <g id="monkey-hand-left" transform="translate(523 630)"/>
+  </g>
+  <g clip-path="url(#monkey-head-clip)"><use href="#monkey-texture"/></g>
+</svg></div><div id="grid"></div></div>
 <div class="bottom-panel"><div class="pieces-area"><div class="hold-section"><span class="hold-title">📦 Yedek</span><div class="piece-holder hold-box" id="hold-holder" data-type="hold"></div></div><div class="pieces-container" id="pieces-container"><div class="piece-holder" data-index="0" data-type="main"></div><div class="piece-holder" data-index="1" data-type="main"></div><div class="piece-holder" data-index="2" data-type="main"></div></div></div><div class="action-buttons"><button id="rotate-btn" class="reroll-btn rotate-btn">↻ Yön Değiştir (250 🪙)</button><button id="reroll-btn" class="reroll-btn">🔄 Şekil Değiştir (500 🪙)</button></div></div>
 <div id="level-overlay" class="level-up-container"></div>
 <div id="difficulty-modal" class="modal-overlay active"><div class="modal-card"><h2 class="modal-title">Zorluk Seç</h2><div style="font-size:13px;color:#94a3b8;margin-bottom:20px">Nasıl bir deneyim istersin?</div><button class="difficulty-btn btn-easy" data-diff="easy"><span>🟢 Kolay (Çocuk Oyunu)</span><span class="diff-subtext">Level 1</span></button><button class="difficulty-btn btn-medium" data-diff="medium"><span>🟡 Orta (Dengeli)</span><span class="diff-subtext">Level 1</span></button><button class="difficulty-btn btn-hard" data-diff="hard"><span>🔴 Zor (Usta İşi)</span><span class="diff-subtext">Level 1</span></button></div></div>
@@ -91,7 +137,52 @@ function getRandomPiece(){
   window.__lastPieceShapeKey=JSON.stringify(chosen.shape);
   return JSON.parse(JSON.stringify(chosen));
 }function renderPieceHolder(h,p){h.innerHTML='';h.classList.remove('rotate-selectable');if(!p)return;const g=document.createElement('div');g.className='piece-grid';const rows=p.shape.length,cols=p.shape[0].length;g.style.gridTemplateColumns=`repeat(${cols},14px)`;g.style.gridTemplateRows=`repeat(${rows},14px)`;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const b=document.createElement('div');if(p.shape[r][c])b.className=`piece-block ${p.color}`;g.appendChild(b)}h.appendChild(g);if(rotateSelectionMode&&h.dataset.type==='main')h.classList.add('rotate-selectable')}function generateNewPieces(){for(let i=0;i<3;i++)currentPieces[i]=getRandomPiece();renderAllHolders()}function renderAllHolders(){pieceHolders.forEach((h,i)=>{renderPieceHolder(h,currentPieces[i]);if(currentPieces[i]){h.classList.remove('disabled');h.style.visibility='visible'}else h.classList.add('disabled')});renderPieceHolder(holdHolder,heldPiece);if(heldPiece)holdHolder.style.visibility='visible';if(!suppressGameOverCheck)checkGameOver()}
-function triggerArmAnim(a,d=700){orangutanSvg.classList.remove('arms-move','arms-celebrate','arms-throw');void orangutanSvg.offsetWidth;orangutanSvg.classList.add(a);setTimeout(()=>orangutanSvg.classList.remove(a),d)}function triggerBananaEffect(maxBananas=10){
+// Each arm has an independent pose and shoulder. A new action never moves the entire monkey.
+const monkeyArms={
+  left:{el:document.getElementById('monkey-arm-left'),hand:document.getElementById('monkey-hand-left'),pivot:[379,403],angle:0,frame:0},
+  right:{el:document.getElementById('monkey-arm-right'),hand:document.getElementById('monkey-hand-right'),pivot:[487,429],angle:0,frame:0}
+};
+let nextThrowArm='right',monkeyCelebrationUntil=0;
+function setArmAngle(arm,angle){
+  arm.angle=angle;
+  arm.el.setAttribute('transform',`rotate(${angle} ${arm.pivot[0]} ${arm.pivot[1]})`);
+}
+function animateMonkeyArm(arm,poses,duration){
+  cancelAnimationFrame(arm.frame);
+  const keyframes=[arm.angle,...poses,0],start=performance.now();
+  const tick=now=>{
+    const p=Math.min(1,(now-start)/duration)*(keyframes.length-1);
+    const i=Math.min(keyframes.length-2,Math.floor(p)),f=p-i;
+    const eased=f*f*(3-2*f);
+    setArmAngle(arm,keyframes[i]+(keyframes[i+1]-keyframes[i])*eased);
+    if(p<keyframes.length-1)arm.frame=requestAnimationFrame(tick);
+    else{arm.frame=0;setArmAngle(arm,0)}
+  };
+  arm.frame=requestAnimationFrame(tick);
+}
+function triggerArmAnim(action,d=700){
+  if(action==='arms-throw'){
+    const side=nextThrowArm;nextThrowArm=side==='right'?'left':'right';
+    const arm=monkeyArms[side];
+    // Throws alternate; the other arm continues its own movement.
+    animateMonkeyArm(arm,side==='right'?[-12,42,15]:[93,35,65],Math.min(d,410));
+    return arm;
+  }
+  if(action==='arms-celebrate'){
+    monkeyCelebrationUntil=performance.now()+d;
+    animateMonkeyArm(monkeyArms.left,[124,70,120,72,115],d);
+    animateMonkeyArm(monkeyArms.right,[32,-10,40,-8,32],d);
+  }else if(performance.now()>=monkeyCelebrationUntil){
+    animateMonkeyArm(monkeyArms.left,[44,12,24],Math.min(d,430));
+    animateMonkeyArm(monkeyArms.right,[20,-9,12],Math.min(d,510));
+  }
+}
+function monkeyHandPosition(arm){
+  const matrix=arm.hand.getScreenCTM();
+  if(matrix){const p=orangutanSvg.createSVGPoint().matrixTransform(matrix);return {sx:p.x,sy:p.y}}
+  const r=orangutanSvg.getBoundingClientRect();return {sx:r.left+r.width/2,sy:r.top+r.height/2};
+}
+function triggerBananaEffect(maxBananas=10){
   const cells=[];
   for(let r=0;r<BOARD_SIZE;r++) for(let c=0;c<BOARD_SIZE;c++){
     if(grid[r][c]===1) cells.push({r,c});
@@ -102,12 +193,11 @@ function triggerArmAnim(a,d=700){orangutanSvg.classList.remove('arms-move','arms
     const i=Math.floor(Math.random()*cells.length);
     targets.push(cells.splice(i,1)[0]);
   }
-  const o=orangutanSvg.getBoundingClientRect();
-  const sx=o.left+o.width*0.82,sy=o.top+o.height*0.30;
   targets.forEach((t,i)=>{
     setTimeout(()=>{
       if(grid[t.r]?.[t.c]!==1)return;
-      triggerArmAnim('arms-throw',700);
+      const arm=triggerArmAnim('arms-throw',700);
+      const {sx,sy}=monkeyHandPosition(arm);
       const cell=gridElement.querySelector(`.cell[data-row="${t.r}"][data-col="${t.c}"]`);
       if(!cell)return;
       const q=cell.getBoundingClientRect(),tx=q.left+q.width/2,ty=q.top+q.height/2;

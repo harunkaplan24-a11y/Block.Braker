@@ -4,7 +4,7 @@
 [![ZIP İndir](https://img.shields.io/badge/⬇-ZIP%20İndir-2563eb?style=for-the-badge)](https://github.com/harunkaplan24-a11y/Block.Braker/archive/refs/heads/main.zip)
 [![HTML İndir](https://img.shields.io/badge/⬇-HTML%20Dosyasını%20İndir-7c3aed?style=for-the-badge)](https://raw.githubusercontent.com/harunkaplan24-a11y/Block.Braker/main/index.html)
 
-**İndirme:** Yukarıdaki mavi ZIP düğmesine basarak oyunu bilgisayarına indirebilirsin. Oyunu açtıktan sonra üst menüdeki **⬇ İndir** düğmesiyle tek HTML dosyasını da kaydedebilirsin.
+**Android APK:** [GitHub Actions](https://github.com/harunkaplan24-a11y/Block.Braker/actions/workflows/android-apk.yml) sayfasında en son başarılı derlemeyi aç ve Artifacts bölümündeki **Block-Braker-APK** dosyasını indir. ZIP içindeki APK’yı telefonuna kur. Oyun içinde indirme düğmesi yoktur.
 
 Sürükle-bırak mekanizmasına sahip, Web Audio API ses efektli ve Canvas tabanlı kıvılcım (partikül) patlama animasyonlu 10x10 Blok Bulmaca Oyunu.
 
@@ -15,7 +15,9 @@ Sürükle-bırak mekanizmasına sahip, Web Audio API ses efektli ve Canvas taban
 - **Kıvılcım & Partikül Efektleri:** HTML5 Canvas üzerinde patlayan blok rengine özel kıvılcım animasyonu.
 - **Sürükle & Bırak (Drag & Drop):** Hem masaüstü fare hem de mobil dokunmatik ekran tam desteği.
 - **Çeşitli Blok Şekilleri:** Döndürülmüş ve aynalanmış farklı şekiller; Kolay ve Orta modlarda 2. seviyeden itibaren artan çeşitlilik ve zorluk.
-- **Seviye Kutlaması:** Yeni seviyede “VAAAY!” yazısı, havai fişek/yıldız patlamaları ve maymunun sevinç animasyonu.\n- **Skor ve Combo Sistemi:** Aynı anda birden fazla satır/sütun temizlendiğinde çarpan bonusu ve yükselen tonlu patlama sesleri.\n- **Büyütülmüş Maymun Alanı:** Maymunun hareket/animasyon çerçevesi masaüstü ve mobil ekranlarda genişletildi.\n- **Oyundan İndirme:** Oyun ekranındaki “⬇ İndir” düğmesi tek dosyalık HTML sürümünü indirir.
+- **Seviye Kutlaması:** Yeni seviyede “VAAAY!” yazısı, havai fişek/yıldız patlamaları ve maymunun sevinç animasyonu.
+- **Skor ve Combo Sistemi:** Aynı anda birden fazla satır/sütun temizlendiğinde çarpan bonusu ve yükselen tonlu patlama sesleri.
+- **Büyütülmüş Maymun Alanı:** Maymunun hareket/animasyon çerçevesi masaüstü ve mobil ekranlarda genişletildi.
 
 ## 📁 Proje Yapısı
 
