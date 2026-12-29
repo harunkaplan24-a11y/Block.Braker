@@ -67,3 +67,22 @@ jobs:
           name: Block-Braker-APK
           path: Block-Braker.apk
           if-no-files-found: error
+
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: npm install --no-save playwright-core
+      - name: Check gameplay and animation at three mobile screen sizes
+        run: node tests/monkey-browser.cjs
+      - name: Upload visual test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Monkey-visual-tests
+          path: monkey-*.png
+          if-no-files-found: warn
