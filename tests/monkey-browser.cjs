@@ -23,11 +23,11 @@ const server=http.createServer((req,res)=>{
     const r=id=>document.getElementById(id).getBoundingClientRect().toJSON();
     return {image:[img.naturalWidth,img.naturalHeight],stage:r('orangutan-stage'),monkey:r('orangutan-svg'),board:r('grid'),panel:document.querySelector('.bottom-panel').getBoundingClientRect().toJSON()};
    });
+   await page.screenshot({path:'monkey-idle-'+width+'.png'});
    assert.deepEqual(rects.image,[280,230]);assert.equal(await page.locator('#grid .cell').count(),100);
    assert.ok(rects.monkey.bottom<=rects.board.top+1,'monkey overlaps game board');
    assert.ok(rects.monkey.top>=rects.stage.top-1,'monkey clipped at top');
    assert.ok(rects.panel.bottom<=height+2,'panel off screen: '+JSON.stringify(rects));
-   await page.screenshot({path:'monkey-idle-'+width+'.png'});
    await page.evaluate(()=>triggerArmAnim('arms-throw'));await page.waitForTimeout(100);
    let angles=await page.evaluate(()=>[monkeyArms.left.angle,monkeyArms.right.angle]);
    assert.equal(angles[0],0);assert.notEqual(angles[1],0);
